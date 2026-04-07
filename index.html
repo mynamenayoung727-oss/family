@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<style>
+
+body{
+font-family:"Pretendard", sans-serif;
+background:linear-gradient(135deg,#fff8cc,#fffdf2,#fff2a8);
+margin:0;
+text-align:center;
+}
+
+/* 제목 */
+
+h1{
+background:#fff2a8;
+padding:24px;
+margin:0;
+color:#444;
+border-bottom:4px solid #ffe97a;
+}
+
+/* 메뉴 버튼 */
+
+button{
+background:#fff4a3;
+border:none;
+padding:10px 18px;
+margin:8px;
+border-radius:25px;
+cursor:pointer;
+font-size:14px;
+transition:0.25s;
+box-shadow:0 3px 6px rgba(0,0,0,0.1);
+}
+
+button:hover{
+transform:scale(1.08);
+background:#ffe97a;
+}
+
+/* 큰 흰색 카드 */
+
+.card{
+background:white;
+width:520px;
+margin:35px auto;
+padding:30px;
+border-radius:30px;
+box-shadow:0 10px 20px rgba(0,0,0,0.12);
+}
+
+/* 일반 글 카드 */
+
+.textBox{
+background:#fff9c4;
+padding:14px;
+margin:12px auto;
+width:360px;
+border-radius:18px;
+box-shadow:0 4px 8px rgba(0,0,0,0.08);
+}
+
+/* 질문 카드 */
+
+.questionBox{
+background:#fff3a0;
+padding:16px;
+margin:16px auto;
+width:380px;
+border-radius:20px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+font-weight:bold;
+}
+
+/* 입력 글 카드 */
+
+.item{
+background:#fff9c4;
+margin:10px auto;
+padding:10px;
+width:300px;
+border-radius:16px;
+box-shadow:0 3px 8px rgba(0,0,0,0.08);
+}
+
+/* 삭제 버튼 */
+
+.deleteBtn{
+background:#ffdede;
+border:none;
+padding:5px 10px;
+border-radius:10px;
+margin-left:8px;
+cursor:pointer;
+}
+
+/* 입력창 */
+
+input{
+padding:10px;
+border-radius:12px;
+border:1px solid #ddd;
+margin-top:12px;
+width:220px;
+}
+
+</style>
+
+
+<script>
+
+function showPage(page){
+
+document.getElementById("홈").style.display="none";
+document.getElementById("가족 구성원").style.display="none";
+document.getElementById("가족 특징").style.display="none";
+document.getElementById("우리가 이루고 싶은 버킷리스트").style.display="none";
+document.getElementById("소원을 말해봐").style.display="none";
+
+document.getElementById(page).style.display="block";
+
+}
+
+
+// 가족 특징 입력
+function showText(){
+
+let input=document.getElementById("userInput").value;
+
+if(input.trim()!==""){
+
+saveData("family",input);
+
+document.getElementById("userInput").value="";
+}
+
+}
+
+
+// 버킷리스트 입력
+function addBucket(){
+
+let input=document.getElementById("bucketInput").value;
+
+if(input.trim()!==""){
+
+saveData("bucket",input);
+
+document.getElementById("bucketInput").value="";
+}
+
+}
+
+
+// 소원 입력
+function addWish(){
+
+let input=document.getElementById("wishInput").value;
+
+if(input.trim()!==""){
+
+saveData("wish",input);
+
+document.getElementById("wishInput").value="";
+}
+
+}
+
+</script>
+
+</head>
+
+
+<body>
+
+<h1>🐶 김가네 가족 페이지</h1>
+
+<button onclick="showPage('홈')">홈</button>
+<button onclick="showPage('가족 구성원')">가족 구성원</button>
+<button onclick="showPage('가족 특징')">가족 특징</button>
+<button onclick="showPage('우리가 이루고 싶은 버킷리스트')">버킷리스트</button>
+<button onclick="showPage('소원을 말해봐')">소원</button>
+
+
+
+<div id="홈" class="card">
+
+<h2>홈</h2>
+
+<p class="textBox">김가네 가족 페이지에 오신 것을 환영합니다!</p>
+
+<p class="textBox">위 버튼을 눌러 가족 이야기를 구경해보세요 😊</p>
+
+</div>
+
+
+
+<div id="가족 구성원" class="card" style="display:none">
+
+<h2>가족 구성원</h2>
+
+<p class="textBox">저희 가족은 총 4명에 귀여운 반려견까지 5입니다!</p>
+
+<p class="textBox">아버지 어머니 언니 동생 토리</p>
+
+</div>
+
+
+
+<div id="가족 특징" class="card" style="display:none">
+
+<h2>가족 특징</h2>
+
+<p class="textBox">일단 다들 성격이 급해요 말이 안돼요 토리마저도...</p>
+
+<p class="textBox">감정적이지만 때로는 이게 장점입니다</p>
+
+<p class="textBox">그리고 키가 커요 토리는 뚱뚱하지만!</p>
+
+<p class="questionBox">더 기억나는 특징이 있나요?</p>
+
+<div id="list"></div>
+
+<input type="text" id="userInput">
+<button onclick="showText()">입력</button>
+
+</div>
+
+
+
+<div id="우리가 이루고 싶은 버킷리스트" class="card" style="display:none">
+
+<h2>버킷리스트</h2>
+
+<p class="questionBox">이루고자 하는 일을 작성해주세요!</p>
+
+<div id="bucketList"></div>
+
+<input type="text" id="bucketInput">
+<button onclick="addBucket()">입력</button>
+
+</div>
+
+
+
+<div id="소원을 말해봐" class="card" style="display:none">
+
+<h2>소원</h2>
+
+<p class="questionBox">달에게 무엇을 빌어볼까요?</p>
+
+<div id="wishList"></div>
+
+<input type="text" id="wishInput">
+<button onclick="addWish()">입력</button>
+
+</div>
+
+
+
+<!-- Firebase -->
+
+<script type="module">
+
+import { initializeApp } from 
+"https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+addDoc,
+onSnapshot
+} from
+"https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+
+// 🔥 여기 Firebase config 넣기
+const firebaseConfig = {
+
+apiKey: "여기에 넣기",
+authDomain: "여기에 넣기",
+projectId: "여기에 넣기",
+storageBucket: "여기에 넣기",
+messagingSenderId: "여기에 넣기",
+appId: "여기에 넣기"
+
+};
+
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+
+// 저장 함수
+window.saveData = async function(type,text){
+
+await addDoc(collection(db,type),{
+text:text
+});
+
+}
+
+
+// 가족 특징
+onSnapshot(collection(db,"family"),(snapshot)=>{
+
+let list=document.getElementById("list");
+
+if(!list) return;
+
+list.innerHTML="";
+
+snapshot.forEach((doc)=>{
+
+let item=document.createElement("div");
+item.className="item";
+item.innerHTML=doc.data().text;
+
+list.appendChild(item);
+
+});
+
+});
+
+
+// 버킷리스트
+onSnapshot(collection(db,"bucket"),(snapshot)=>{
+
+let list=document.getElementById("bucketList");
+
+if(!list) return;
+
+list.innerHTML="";
+
+snapshot.forEach((doc)=>{
+
+let item=document.createElement("div");
+item.className="item";
+item.innerHTML=doc.data().text;
+
+list.appendChild(item);
+
+});
+
+});
+
+
+// 소원
+onSnapshot(collection(db,"wish"),(snapshot)=>{
+
+let list=document.getElementById("wishList");
+
+if(!list) return;
+
+list.innerHTML="";
+
+snapshot.forEach((doc)=>{
+
+let item=document.createElement("div");
+item.className="item";
+item.innerHTML=doc.data().text;
+
+list.appendChild(item);
+
+});
+
+});
+
+</script>
+
+
+</body>
+</html>
